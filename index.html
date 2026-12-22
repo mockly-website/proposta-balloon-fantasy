@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Balloon Fantasy Oristano — bozza non ufficiale</title>
   <meta name="description" content="Bozza non ufficiale: allestimenti con palloncini e feste a Oristano.">
-  <meta name="theme-color" content="#CFE8FA">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%239DCDF2'/%3E%3Cellipse cx='16' cy='13' rx='8' ry='9.5' fill='%23E2422B'/%3E%3Cpath d='M16 22.5l-2.2 3h4.4z' fill='%23E2422B'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FBFDFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230E2557'/%3E%3Cellipse cx='16' cy='13' rx='8' ry='9.5' fill='%23FFC83D'/%3E%3Cpath d='M16 22.5l-2.2 3h4.4z' fill='%23FFC83D'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -20,13 +20,12 @@
       <ellipse cx="30" cy="35" rx="28" ry="34" fill="currentColor"/>
       <ellipse cx="19" cy="21" rx="6" ry="11" transform="rotate(24 19 21)" fill="#fff" opacity=".4"/>
     </symbol>
-    <symbol id="nube" viewBox="0 0 200 80">
-      <path d="M26 78a24 24 0 0 1 3-47 34 34 0 0 1 63-8 30 30 0 0 1 52 15 24 24 0 0 1 30 40z" fill="currentColor"/>
-    </symbol>
     <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M21 16.4v2.9a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.1 4.3 1.9 1.9 0 0 1 4 2.2h2.9a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2l-1.2 1.2a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.9z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.6c.3 3 2.7 5.6 6 6.4l1-1.4-1.9-1-.8.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.8-1-1.9z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 6-7.5 11.5-7.5 11.5S4.5 16 4.5 10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
     <symbol id="i-su" viewBox="0 0 24 24"><path d="M12 19.5V5M5.5 11.5L12 5l6.5 6.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
     <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-prec" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
     <symbol id="i-succ" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
@@ -36,195 +35,151 @@
 
   <p class="bozza">Bozza non ufficiale preparata da Mockly: non è il sito ufficiale di Balloon Fantasy Oristano</p>
 
-  <!-- Menu: un palloncino fisso in alto a destra; dentro c'è la quota a cui sei arrivato. -->
-  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu"><span class="menu-btn__t">Menu</span><span class="menu-btn__q" aria-hidden="true"><span id="quota">0</span> m</span></button>
-  <a class="chiama" href="tel:+390783720008" aria-label="Chiama 0783 72008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg></a>
+  <header class="barra">
+    <a class="barra__tel" href="tel:+390783720008" aria-label="Chiama 0783 72008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama</a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+  </header>
 
   <main id="contenuto">
 
-    <!-- QUOTA 0 · TERRA -->
-    <section class="terra" id="terra" aria-labelledby="t-nome" data-quota="0">
-      <svg class="nube" style="left:-6%;top:44%;width:13rem" data-speed="-.1" aria-hidden="true"><use href="#nube"/></svg>
-      <svg class="nube" style="right:-8%;top:8%;width:9rem" data-speed="-.18" aria-hidden="true"><use href="#nube"/></svg>
-
-      <div class="wrap terra__griglia">
-        <h1 class="terra__nome" id="t-nome">
-          <span class="vh">Balloon Fantasy Oristano</span>
-          <span class="parola parola--1" aria-hidden="true"><span class="lt k1" data-pop="3600">B</span><span class="lt k2" data-pop="3600">a</span><span class="lt k3" data-pop="3600">l</span><span class="lt k4" data-pop="3600">l</span><span class="lt k5" data-pop="3600">o</span><span class="lt k6" data-pop="3600">o</span><span class="lt k7" data-pop="3600">n</span></span>
-          <span class="parola parola--2" aria-hidden="true"><span class="lt k2" data-pop="3600">F</span><span class="lt k4" data-pop="3600">a</span><span class="lt k1" data-pop="3600">n</span><span class="lt k5" data-pop="3600">t</span><span class="lt k3" data-pop="3600">a</span><span class="lt k6" data-pop="3600">s</span><span class="lt k7" data-pop="3600">y</span></span>
-          <span class="parola parola--3" aria-hidden="true"><span class="lt k3" data-pop="3600">O</span><span class="lt k2" data-pop="3600">r</span><span class="lt k1" data-pop="3600">i</span><span class="lt k5" data-pop="3600">s</span><span class="lt k4" data-pop="3600">t</span><span class="lt k6" data-pop="3600">a</span><span class="lt k2" data-pop="3600">n</span><span class="lt k7" data-pop="3600">o</span></span>
-        </h1>
-
-        <div class="grappolo" aria-hidden="false">
-          <svg class="grappolo__svg" viewBox="0 0 400 330" aria-hidden="true" focusable="false">
-            <g class="b" data-pop="3600" style="--c:#E2422B;--s:5.6s;--dl:-1.2s;--a:3deg"><path class="fil" d="M110 160Q150 250 200 322"/><use href="#globo" x="64" y="46" width="92" height="117"/></g>
-            <g class="b" data-pop="3600" style="--c:#FFC83D;--s:6.8s;--dl:-3s;--a:2deg"><path class="fil" d="M200 136Q190 230 200 322"/><use href="#globo" x="148" y="6" width="104" height="132"/></g>
-            <g class="b" data-pop="3600" style="--c:#F5C2BA;--s:5.2s;--dl:-.4s;--a:3.4deg"><path class="fil" d="M288 156Q250 250 200 322"/><use href="#globo" x="246" y="52" width="84" height="106"/></g>
-            <g class="b" data-pop="3600" style="--c:#1F86C8;--s:7.4s;--dl:-2.2s;--a:4deg"><path class="fil" d="M57 266Q100 310 200 322"/><use href="#globo" x="18" y="170" width="78" height="99"/></g>
-            <g class="b" data-pop="3600" style="--c:#A9C7AB;--s:6.2s;--dl:-4s;--a:3.6deg"><path class="fil" d="M341 251Q290 310 200 322"/><use href="#globo" x="300" y="150" width="82" height="104"/></g>
-            <g class="b" data-pop="3600" style="--c:#F27A62;--s:5.9s;--dl:-.9s;--a:2.4deg"><path class="fil" d="M185 214Q192 270 200 322"/><use href="#globo" x="150" y="128" width="70" height="89"/></g>
-            <g class="b" data-pop="3600" style="--c:#E2422B;--s:6.5s;--dl:-2.7s;--a:3deg"><path class="fil" d="M360 109Q330 220 200 322"/><use href="#globo" x="332" y="40" width="56" height="71"/></g>
-            <circle class="nodo" cx="200" cy="322" r="4"/>
-          </svg>
-          <div class="grappolo__foto">
-            <button class="work work--arch" type="button" data-slot>
-              <span class="work__frame"><img src="foto/ghirlanda-azzurra-560.webp" srcset="foto/ghirlanda-azzurra-560.webp 560w, foto/ghirlanda-azzurra.webp 1000w" sizes="(min-width: 56rem) 26vw, 56vw" width="1000" height="1227" alt="Ghirlanda di palloncini azzurri, bianchi e argento sopra un tavolo dei dolci con supporti dorati, in un giardino" fetchpriority="high"></span>
-            </button>
-          </div>
+    <!-- APERTURA: la ghirlanda si gonfia, poi nome, frase, foto. Stessa colonna su telefono e PC. -->
+    <section class="apertura" id="inizio" aria-labelledby="t-nome">
+      <div class="wrap colonna">
+        <h1 class="nome" id="t-nome"><span>Balloon Fantasy</span> <span class="nome__2">Oristano</span></h1>
+        <p class="apertura__lead">Trasformiamo le tue feste in ricordi.</p>
+        <div class="scena" id="scena">
+          <button class="work scena__foto su" type="button" data-slot><img src="foto/diciotto-oro-giardino-560.webp" srcset="foto/diciotto-oro-giardino-560.webp 560w, foto/diciotto-oro-giardino.webp 1000w" sizes="(min-width: 56rem) 26rem, 100vw" width="1000" height="1333" fetchpriority="high" alt="Colonna di palloncini oro e crema con un 18 dorato accanto al tavolo del dolce, sotto un gazebo in giardino"></button>
+          <button class="work scena__foto" type="button" data-slot><img src="foto/arco-terracotta-560.webp" srcset="foto/arco-terracotta-560.webp 560w, foto/arco-terracotta.webp 1000w" sizes="(min-width: 56rem) 26rem, 100vw" width="1000" height="1333" decoding="async" alt="Arco di palloncini color terracotta, oro e crema con fiori sopra il tavolo del dolce"></button>
+          <button class="work scena__foto" type="button" data-slot><img src="foto/ghirlanda-azzurra-560.webp" srcset="foto/ghirlanda-azzurra-560.webp 560w, foto/ghirlanda-azzurra.webp 1000w" sizes="(min-width: 56rem) 26rem, 100vw" width="1000" height="1227" decoding="async" alt="Ghirlanda di palloncini azzurri, bianchi e argento sopra un tavolo dei dolci con supporti dorati, in un giardino"></button>
         </div>
-
-        <p class="terra__lead">Trasformiamo le tue feste in ricordi.</p>
-        <p class="terra__sub">Allestimenti personalizzati con palloncini per compleanni, battesimi, lauree, matrimoni ed eventi, a Oristano e provincia.</p>
-        <p class="terra__azioni">
-          <a class="btn btn--ink" href="tel:+390783720008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama 0783 72008</a>
-          <a class="btn btn--linea" href="#lavori">Guarda i lavori</a>
-        </p>
-      </div>
-
-      <div class="collina" id="dove">
-        <div class="wrap collina__in">
-          <h2 class="collina__titolo">Dove siamo</h2>
-          <address class="collina__indirizzo">Via Tharros 56<br>09170 Oristano</address>
-          <div class="collina__testo">
-            <p>Passa a trovarci in negozio. Per sapere quando siamo aperti, chiamaci.</p>
-            <p class="collina__azioni">
-              <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=Balloon+Fantasy+Oristano+Via+Tharros+56" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Apri su Google Maps</a>
-              <a class="btn btn--linea" href="tel:+390783720008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>0783 72008</a>
-            </p>
-          </div>
-        </div>
+        <p class="azioni"><a class="btn btn--ink" href="#preventivo">Chiedi un preventivo</a></p>
       </div>
     </section>
 
-    <div class="banco" aria-hidden="true"><div class="wrap"><span class="banco__quota">80<small>m</small></span></div></div>
-
-    <!-- QUOTA 80 · I LAVORI: ogni foto è appesa al suo palloncino -->
-    <section class="lavori" id="lavori" aria-labelledby="t-lavori" data-quota="80">
-      <svg class="nube" style="left:58%;top:3%;width:11rem" data-speed="-.12" aria-hidden="true"><use href="#nube"/></svg>
-      <svg class="nube" style="left:-5%;top:36%;width:8rem" data-speed="-.2" aria-hidden="true"><use href="#nube"/></svg>
-      <svg class="nube" style="right:-6%;top:70%;width:12rem" data-speed="-.09" aria-hidden="true"><use href="#nube"/></svg>
-
+    <!-- I LAVORI -->
+    <section class="lavori" id="lavori" aria-labelledby="t-lavori">
       <div class="wrap">
-        <div class="lavori__testa">
+        <div class="testa">
           <h2 id="t-lavori">I lavori</h2>
-          <p>Ghirlande, colonne, archi e fondali per compleanni, diciottesimi, comunioni e feste di ogni tipo. Tocca una foto per ingrandirla, tocca un palloncino per scoppiarlo.</p>
+          <p>Tocca una foto per ingrandirla.</p>
         </div>
 
-        <ul class="appesi">
-          <li class="hang" data-speed="-.05" style="--c:#E2422B;--len:5.5rem;--sw:6.4s;--dl:-1s;--rot:-1.2deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--arch" type="button" data-slot><span class="work__frame"><img src="foto/diciotto-oro-giardino-560.webp" srcset="foto/diciotto-oro-giardino-560.webp 560w, foto/diciotto-oro-giardino.webp 1000w" sizes="(min-width: 56rem) 30vw, 78vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini oro e crema con un 18 dorato accanto al tavolo del dolce, sotto un gazebo in giardino"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed=".05" style="--c:#FFC83D;--len:3rem;--sw:5.4s;--dl:-2.4s;--rot:1.4deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--pill" type="button" data-slot><span class="work__frame"><img src="foto/colonna-cioccolato-oro-560.webp" srcset="foto/colonna-cioccolato-oro-560.webp 560w, foto/colonna-cioccolato-oro.webp 1000w" sizes="(min-width: 56rem) 30vw, 78vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini cioccolato, bianchi, oro e leopardati davanti a una parete di paillettes con la scritta Happy Birthday"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed="-.03" style="--c:#1F86C8;--len:7rem;--sw:7s;--dl:-.5s;--rot:-1.6deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--circle" type="button" data-slot><span class="work__frame"><img src="foto/compleanno-fattoria-560.webp" srcset="foto/compleanno-fattoria-560.webp 560w, foto/compleanno-fattoria.webp 1000w" sizes="(min-width: 56rem) 28vw, 70vw" width="1000" height="1333" loading="lazy" alt="Compleanno a tema fattoria: palloncini rossi, blu e gialli con palloni da calcio, torta e sagome di animali" style="object-position:50% 32%"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed=".06" style="--c:#F5C2BA;--len:4rem;--sw:6s;--dl:-3.2s;--rot:1deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--arch" type="button" data-slot><span class="work__frame"><img src="foto/colonna-diciotto-blu-560.webp" srcset="foto/colonna-diciotto-blu-560.webp 560w, foto/colonna-diciotto-blu.webp 1000w" sizes="(min-width: 56rem) 30vw, 78vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini blu notte, bianchi e oro con un 18 dorato in cima"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed="-.04" style="--c:#FBFDFF;--len:6rem;--sw:5.8s;--dl:-1.7s;--rot:-.8deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--sasso" type="button" data-slot><span class="work__frame"><img src="foto/compleanno-api-560.webp" srcset="foto/compleanno-api-560.webp 560w, foto/compleanno-api.webp 1000w" sizes="(min-width: 56rem) 30vw, 78vw" width="1000" height="1333" loading="lazy" alt="Allestimento a tema api con un grande numero 1 dorato e palloncini gialli, arancio e beige"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed=".05" style="--c:#F27A62;--len:3.5rem;--sw:6.8s;--dl:-2s;--rot:1.5deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--pill" type="button" data-slot><span class="work__frame"><img src="foto/colonne-oro-blu-560.webp" srcset="foto/colonne-oro-blu-560.webp 560w, foto/colonne-oro-blu.webp 1000w" sizes="(min-width: 56rem) 30vw, 78vw" width="1000" height="1333" loading="lazy" alt="Due colonne di palloncini blu, oro e bianchi in una sala con grandi vetrate"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed="-.06" style="--c:#E2422B;--len:5rem;--sw:5.6s;--dl:-.8s;--rot:-1deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--arch" type="button" data-slot><span class="work__frame"><img src="foto/comunione-verde-560.webp" srcset="foto/comunione-verde-560.webp 560w, foto/comunione-verde.webp 1000w" sizes="(min-width: 56rem) 30vw, 78vw" width="1000" height="1333" loading="lazy" alt="Allestimento di prima comunione con palloncini verde salvia e bianchi e cilindri decorati con rametti di ulivo"></span></button>
-            </div></div>
-          </li>
-          <li class="hang" data-speed=".04" style="--c:#FFC83D;--len:4.5rem;--sw:7.2s;--dl:-3.6s;--rot:1.3deg">
-            <div class="hang__in"><div class="hang__sw">
-              <svg class="hang__b" data-pop="2400" aria-hidden="true"><use href="#globo"/></svg><span class="hang__fil" aria-hidden="true"></span>
-              <button class="work work--circle" type="button" data-slot><span class="work__frame"><img src="foto/arco-terracotta-560.webp" srcset="foto/arco-terracotta-560.webp 560w" sizes="(min-width: 56rem) 26vw, 66vw" width="560" height="747" loading="lazy" alt="Arco di palloncini color terracotta, oro e crema con fiori sopra il tavolo del dolce" style="object-position:50% 25%"></span></button>
-            </div></div>
-          </li>
+        <ul class="griglia" id="griglia">
+          <li><button class="work" type="button" data-slot><img src="foto/colonna-cioccolato-oro-560.webp" srcset="foto/colonna-cioccolato-oro-560.webp 560w, foto/colonna-cioccolato-oro.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini cioccolato, bianchi, oro e leopardati davanti a una parete di paillettes con la scritta Happy Birthday"></button></li>
+          <li><button class="work" type="button" data-slot><img src="foto/comunione-verde-560.webp" srcset="foto/comunione-verde-560.webp 560w, foto/comunione-verde.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Allestimento di prima comunione con palloncini verde salvia e bianchi e cilindri decorati con rametti di ulivo"></button></li>
+          <li><button class="work" type="button" data-slot><img src="foto/compleanno-fattoria-560.webp" srcset="foto/compleanno-fattoria-560.webp 560w, foto/compleanno-fattoria.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Compleanno a tema fattoria: palloncini rossi, blu e gialli con palloni da calcio, torta e sagome di animali"></button></li>
+          <li><button class="work" type="button" data-slot><img src="foto/colonne-oro-blu-560.webp" srcset="foto/colonne-oro-blu-560.webp 560w, foto/colonne-oro-blu.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Due colonne di palloncini blu, oro e bianchi in una sala con grandi vetrate"></button></li>
+          <li><button class="work" type="button" data-slot><img src="foto/compleanno-api-560.webp" srcset="foto/compleanno-api-560.webp 560w, foto/compleanno-api.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Allestimento a tema api per un battesimo e primo compleanno, con un grande numero 1 dorato e palloncini gialli, arancio e beige"></button></li>
+          <li><button class="work" type="button" data-slot><img src="foto/colonna-diciotto-blu-560.webp" srcset="foto/colonna-diciotto-blu-560.webp 560w, foto/colonna-diciotto-blu.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini blu notte, bianchi e oro con un 18 dorato in cima"></button></li>
         </ul>
+
+        <p class="lavori__altro">Lauree, matrimoni, eventi? Raccontaci la tua festa. <a href="#preventivo">Chiedi un preventivo</a></p>
       </div>
     </section>
 
-    <div class="banco banco--destra" aria-hidden="true"><div class="wrap"><span class="banco__quota">200<small>m</small></span></div></div>
+    <canvas class="ghirlanda" data-forma="festone" aria-hidden="true"></canvas>
 
-    <!-- QUOTA 200 · COSA FACCIAMO: occasioni a sinistra, negozio a destra -->
-    <section class="occasioni" id="occasioni" aria-labelledby="t-occasioni" data-quota="200">
-      <svg class="nube" style="left:-4%;top:6%;width:10rem" data-speed="-.14" aria-hidden="true"><use href="#nube"/></svg>
-      <svg class="nube" style="right:-5%;top:60%;width:12rem" data-speed="-.08" aria-hidden="true"><use href="#nube"/></svg>
-
-      <div class="wrap occ__griglia">
-        <div class="occ__testa">
-          <h2 id="t-occasioni">Cosa facciamo</h2>
-          <p>Allestimenti personalizzati con palloncini per feste ed eventi, a Oristano e provincia. Non vedi la tua occasione? Chiedi.</p>
-        </div>
-
-        <ul class="occ__lista" aria-label="Occasioni che allestiamo">
-            <li style="--c:var(--giallo);--dl:-0.3s;--s:5.0s"><span class="occ__nome">Compleanni</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-            <li style="--c:var(--cipria);--dl:-1.2s;--s:5.8s"><span class="occ__nome">Diciottesimi</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-            <li style="--c:var(--nuvola);--dl:-2.1s;--s:6.6s"><span class="occ__nome">Battesimi</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-            <li style="--c:var(--salvia);--dl:-3.0s;--s:5.0s"><span class="occ__nome">Comunioni</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-            <li style="--c:var(--corallo);--dl:-3.9s;--s:5.8s"><span class="occ__nome">Lauree</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-            <li style="--c:var(--giallo);--dl:-4.8s;--s:6.6s"><span class="occ__nome">Matrimoni</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-            <li style="--c:var(--cipria);--dl:-5.7s;--s:5.0s"><span class="occ__nome">Eventi</span><svg class="occ__b" data-pop="2800" aria-hidden="true"><use href="#globo"/></svg></li>
-        </ul>
-
-        <aside class="negozio" aria-labelledby="t-negozio">
-          <h3 id="t-negozio">In negozio</h3>
-          <ul>
-            <li style="--c:var(--giallo)">Bomboniere</li>
-            <li style="--c:var(--cipria)">Partecipazioni</li>
-            <li style="--c:var(--salvia)">Confetti</li>
-            <li style="--c:var(--cielo)">Regali</li>
-          </ul>
-          <p>Per ogni occasione. Passa a trovarci in Via Tharros 56.</p>
-        </aside>
+    <!-- COSA FACCIAMO -->
+    <section class="facciamo" id="facciamo" aria-labelledby="t-facciamo">
+      <div class="wrap colonna">
+        <h2 id="t-facciamo">Cosa facciamo</h2>
+        <p class="facciamo__lead">Compleanni, diciottesimi, battesimi, comunioni, lauree, matrimoni ed eventi.</p>
+        <p>Allestimenti personalizzati con palloncini per feste ed eventi, a Oristano e provincia. Non vedi la tua occasione? Chiedi.</p>
+        <h3>In negozio</h3>
+        <p>Bomboniere, partecipazioni, confetti e regali per ogni occasione.</p>
       </div>
     </section>
 
-    <div class="banco" aria-hidden="true"><div class="wrap"><span class="banco__quota">300<small>m</small></span></div></div>
+    <!-- PREVENTIVO GUIDATO: occasione, data, luogo, colori (i palloncini prendono i colori scelti) -->
+    <section class="preventivo" id="preventivo" aria-labelledby="t-preventivo">
+      <div class="wrap preventivo__colonna">
+        <div class="preventivo__testa colonna">
+          <h2 id="t-preventivo">Chiedi un preventivo</h2>
+          <p>Raccontaci la tua festa: occasione, data, luogo e colori. Ti prepariamo il messaggio da mandarci, oppure chiamaci.</p>
+          <a class="numero" href="tel:+390783720008" aria-label="Chiama 0783 72008"><span aria-hidden="true">0783 72008</span></a>
+        </div>
 
-    <!-- QUOTA 300 · PREVENTIVO: il cielo alto, il numero in grande -->
-    <section class="preventivo" id="preventivo" aria-labelledby="t-preventivo" data-quota="300">
-      <svg class="stelle" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <g fill="#FBFDFF">
-          <circle cx="60" cy="90" r="2.2"/><circle cx="180" cy="40" r="1.4"/><circle cx="310" cy="130" r="1.8"/><circle cx="430" cy="60" r="1.2"/><circle cx="560" cy="110" r="2"/><circle cx="690" cy="36" r="1.5"/><circle cx="800" cy="150" r="2.4"/><circle cx="930" cy="70" r="1.4"/>
-          <circle cx="110" cy="260" r="1.4"/><circle cx="250" cy="330" r="2"/><circle cx="480" cy="250" r="1.2"/><circle cx="640" cy="300" r="1.8"/><circle cx="880" cy="270" r="1.4"/><circle cx="40" cy="480" r="1.8"/>
-          <circle cx="160" cy="620" r="1.4"/><circle cx="330" cy="560" r="2.2"/><circle cx="520" cy="690" r="1.2"/><circle cx="760" cy="610" r="1.6"/><circle cx="940" cy="540" r="2"/><circle cx="860" cy="740" r="1.4"/><circle cx="60" cy="760" r="1.2"/><circle cx="410" cy="770" r="1.8"/>
-        </g>
-      </svg>
+        <form class="guida" id="guida" novalidate>
+          <fieldset class="guida__occ">
+            <legend>Che festa è?</legend>
+            <div class="scelte">
+              <label><input type="radio" name="occ" value="Compleanno"><span>Compleanno</span></label>
+              <label><input type="radio" name="occ" value="Diciottesimo"><span>Diciottesimo</span></label>
+              <label><input type="radio" name="occ" value="Battesimo"><span>Battesimo</span></label>
+              <label><input type="radio" name="occ" value="Comunione"><span>Comunione</span></label>
+              <label><input type="radio" name="occ" value="Laurea"><span>Laurea</span></label>
+              <label><input type="radio" name="occ" value="Matrimonio"><span>Matrimonio</span></label>
+              <label><input type="radio" name="occ" value="Evento"><span>Evento</span></label>
+              <label><input type="radio" name="occ" value="Altro"><span>Altro</span></label>
+            </div>
+          </fieldset>
 
-      <div class="wrap preventivo__in">
-        <h2 id="t-preventivo">Raccontaci la tua festa</h2>
-        <p class="preventivo__testo">Per un preventivo chiamaci o scrivici su Instagram. Ci servono la data, il posto e i colori che avete in mente.</p>
-        <a class="numero" href="tel:+390783720008" aria-label="Chiama 0783 72008"><span aria-hidden="true">0783 72008</span><svg class="numero__b" data-pop="3200" aria-hidden="true" style="--c:#E2422B"><use href="#globo"/></svg></a>
-        <p class="preventivo__azioni">
-          <a class="btn btn--giallo" href="tel:+390783720008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama</a>
-          <a class="btn btn--chiaro" href="https://ig.me/m/balloonfantasyoristano" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Scrivici su Instagram</a>
-        </p>
+          <div class="guida__riga">
+            <div class="campo">
+              <label for="data">Quando</label>
+              <input type="date" id="data" name="data">
+            </div>
+            <div class="campo">
+              <label for="luogo">Dove</label>
+              <input type="text" id="luogo" name="luogo" placeholder="Comune o location" autocomplete="off">
+            </div>
+          </div>
+
+          <fieldset class="guida__colori">
+            <legend>Che colori? Tocca i palloncini e le ghirlande li prendono</legend>
+            <canvas class="ghirlanda ghirlanda--anteprima" data-forma="anteprima" aria-hidden="true"></canvas>
+            <div class="colori">
+              <label class="sw" style="--c:#D4A537"><input type="checkbox" value="oro"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Oro</span></label>
+              <label class="sw" style="--c:#C7CDD6"><input type="checkbox" value="argento"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Argento</span></label>
+              <label class="sw" style="--c:#FFFFFF"><input type="checkbox" value="bianco"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Bianco</span></label>
+              <label class="sw" style="--c:#F5C2BA"><input type="checkbox" value="rosa"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Rosa</span></label>
+              <label class="sw" style="--c:#E2422B"><input type="checkbox" value="rosso"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Rosso</span></label>
+              <label class="sw" style="--c:#C4684A"><input type="checkbox" value="terracotta"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Terracotta</span></label>
+              <label class="sw" style="--c:#4A2C23"><input type="checkbox" value="cioccolato"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Cioccolato</span></label>
+              <label class="sw" style="--c:#FFC83D"><input type="checkbox" value="giallo"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Giallo</span></label>
+              <label class="sw" style="--c:#A9C7AB"><input type="checkbox" value="verde salvia"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Verde salvia</span></label>
+              <label class="sw" style="--c:#9DCDF2"><input type="checkbox" value="azzurro"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Azzurro</span></label>
+              <label class="sw" style="--c:#1F86C8"><input type="checkbox" value="blu"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Blu</span></label>
+              <label class="sw" style="--c:#17306F"><input type="checkbox" value="blu notte"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Blu notte</span></label>
+            </div>
+          </fieldset>
+
+
+          <div class="guida__invio">
+            <p class="guida__titolo" id="msg-t">Il tuo messaggio</p>
+            <p class="messaggio" id="messaggio" aria-labelledby="msg-t"></p>
+            <div class="guida__azioni">
+              <a class="btn btn--ink" id="invia-ig" href="https://ig.me/m/balloonfantasyoristano" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Copia e scrivici su Instagram</a>
+              <!-- WhatsApp: si attiva da solo quando in script.js c'è un numero (const WHATSAPP). -->
+              <a class="btn btn--ink" id="invia-wa" href="#" target="_blank" rel="noopener" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Scrivici su WhatsApp</a>
+              <a class="btn btn--linea" href="tel:+390783720008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama</a>
+            </div>
+            <p class="guida__stato" id="stato" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <canvas class="ghirlanda" data-forma="festone-b" aria-hidden="true"></canvas>
+
+    <!-- DOVE SIAMO -->
+    <section class="dove" id="dove" aria-labelledby="t-dove">
+      <div class="wrap colonna">
+        <h2 id="t-dove">Dove siamo</h2>
+        <address class="dove__indirizzo">Via Tharros 56<br>09170 Oristano</address>
+        <div class="dove__testo colonna">
+          <p>Passa a trovarci in negozio. Per sapere quando siamo aperti, chiamaci.</p>
+          <p class="azioni">
+            <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=Balloon+Fantasy+Oristano+Via+Tharros+56" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Apri su Google Maps</a>
+            <a class="btn btn--linea" href="tel:+390783720008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>0783 72008</a>
+          </p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="piede">
-    <div class="wrap piede__in">
+    <div class="wrap colonna">
       <div>
         <p class="piede__nome">Balloon Fantasy Oristano</p>
         <p class="piede__riga">Via Tharros 56, 09170 Oristano<br><a href="tel:+390783720008">0783 72008</a></p>
@@ -234,7 +189,7 @@
         </p>
         <p class="piede__nota">Bozza non ufficiale preparata da Mockly. Le foto vengono dai profili social di Balloon Fantasy Oristano e sono usate solo per questa bozza.</p>
       </div>
-      <a class="btn btn--chiaro piede__su" href="#terra"><svg class="icon" aria-hidden="true"><use href="#i-su"/></svg>Torna a terra</a>
+      <a class="btn btn--chiaro piede__su" href="#inizio"><svg class="icon" aria-hidden="true"><use href="#i-su"/></svg>Torna su</a>
     </div>
   </footer>
 
@@ -243,10 +198,10 @@
       <button class="menu__chiudi" type="button" aria-label="Chiudi il menu"><svg class="icon" aria-hidden="true"><use href="#i-chiudi"/></svg></button>
       <nav aria-label="Sezioni della pagina">
         <ol class="menu__nav">
-          <li><a href="#terra"><span class="menu__nome">Terra</span><span class="menu__q" style="--c:var(--salvia)">0 m</span></a></li>
-          <li><a href="#lavori"><span class="menu__nome">I lavori</span><span class="menu__q" style="--c:var(--cielo)">80 m</span></a></li>
-          <li><a href="#occasioni"><span class="menu__nome">Cosa facciamo</span><span class="menu__q" style="--c:var(--cipria)">200 m</span></a></li>
-          <li><a href="#preventivo"><span class="menu__nome">Preventivo</span><span class="menu__q" style="--c:var(--giallo)">300 m</span></a></li>
+          <li><a href="#lavori">I lavori</a></li>
+          <li><a href="#facciamo">Cosa facciamo</a></li>
+          <li><a href="#preventivo">Preventivo</a></li>
+          <li><a href="#dove">Dove siamo</a></li>
         </ol>
       </nav>
       <p class="menu__azioni">
@@ -258,7 +213,7 @@
 
   <dialog class="lightbox" id="lightbox" aria-label="Foto ingrandita">
     <figure class="lightbox__fig">
-      <div class="lightbox__pallone" id="lightbox-pallone"><div class="lightbox__guscio"><img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1000" height="1333"></div></div>
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1000" height="1333">
       <figcaption id="lightbox-cap"></figcaption>
     </figure>
     <button class="lightbox__btn lightbox__close" type="button" aria-label="Chiudi"><svg class="icon" aria-hidden="true"><use href="#i-chiudi"/></svg></button>

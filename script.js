@@ -1,159 +1,259 @@
-/* Balloon Fantasy — «La salita». Vanilla JS: quota nel menu, parallasse leggera, palloncini da scoppiare, lightbox. */
+/* Balloon Fantasy — Vanilla JS: ghirlande che si gonfiano, menu, lightbox, preventivo guidato. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ───────── Quota (il numero nel palloncino del menu) ───────── */
-  const links = $$('.menu__nav a');
-  const sections = links.map(a => document.getElementById(a.hash.slice(1)));
-  const quote = sections.map(s => Number(s.dataset.quota));
-  const readout = $('#quota');
-  const grappolo = $('.grappolo');
-  const moving = $$('[data-speed]');
-  let tops = [];
+  /* ───────── Ghirlande ─────────
+     Ogni <canvas data-forma> è una ghirlanda di palloncini che si gonfiano uno dopo l'altro:
+     quella in cima all'apertura della pagina, le altre seguendo lo scorrimento. */
+  const BASE = ['#D4A537', '#F1DFC0', '#FFFFFF', '#F1DFC0', '#E9C3AE', '#D4A537'];
+  const METALLI = ['#D4A537', '#C7CDD6'];
+  let palette = BASE;
 
-  function measure() {
-    const y = scrollY;
-    tops = sections.map(s => s.getBoundingClientRect().top + y);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const rimbalzo = v => 1 + 2.4 * Math.pow(v - 1, 3) + 1.4 * Math.pow(v - 1, 2);
+  const caso = seme => () => {
+    seme = (seme + 0x6d2b79f5) | 0;
+    let t = Math.imul(seme ^ (seme >>> 15), 1 | seme);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const mescola = (hex, verso, q) => '#' + [1, 3, 5].map(i => {
+    const a = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(a + (verso - a) * q).toString(16).padStart(2, '0');
+  }).join('');
+
+  /* un palloncino per colore, disegnato una volta sola e poi ridimensionato */
+  const stampi = new Map();
+  function stampo(c) {
+    if (stampi.has(c)) return stampi.get(c);
+    const el = document.createElement('canvas');
+    el.width = el.height = 160;
+    const x = el.getContext('2d');
+    const metallo = METALLI.includes(c.toUpperCase());
+    const g = x.createRadialGradient(56, 50, 4, 80, 80, 70);
+    g.addColorStop(0, mescola(c, 255, metallo ? .85 : .65));
+    g.addColorStop(metallo ? .38 : .5, c);
+    g.addColorStop(1, mescola(c, 0, metallo ? .38 : .14));
+    x.shadowColor = 'rgba(14,37,87,.24)';
+    x.shadowBlur = 10;
+    x.shadowOffsetY = 5;
+    x.fillStyle = g;
+    x.beginPath();
+    x.ellipse(80, 78, 64, 68, 0, 0, Math.PI * 2);
+    x.fill();
+    x.shadowColor = 'transparent';
+    x.fillStyle = 'rgba(255,255,255,.6)';
+    x.beginPath();
+    x.ellipse(57, 50, 9, 17, .6, 0, Math.PI * 2);
+    x.fill();
+    stampi.set(c, el);
+    return el;
   }
 
-  let current = -1;
-  function altimeter(y) {
-    const probe = y + innerHeight * 0.45;
-    let i = 0;
-    tops.forEach((t, k) => { if (probe >= t) i = k; });
-    const last = i >= tops.length - 1;
-    const f = last ? 1 : clamp((probe - tops[i]) / (tops[i + 1] - tops[i]), 0, 1);
-    readout.textContent = Math.round(last ? quote[i] : quote[i] + (quote[i + 1] - quote[i]) * f);
-    const near = f > 0.5 && !last ? i + 1 : i;
-    if (near !== current) {
-      current = near;
-      links.forEach((a, k) => (k === near ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  /* dove passa la ghirlanda: u va da 0 a 1; ritorna posizione (in frazioni) e spessore */
+  const FORME = {
+    festone: u => ({ x: u, y: .34 + .3 * Math.sin(Math.PI * u), s: .42 + .6 * Math.sin(Math.PI * u) }),
+    'festone-b': u => ({ x: u, y: .5 + .16 * Math.sin(u * Math.PI * 2), s: .45 + .55 * u }),
+    anteprima: u => ({ x: .1 + .8 * u, y: .55 - .1 * Math.sin(u * Math.PI * 2), s: .5 + .5 * Math.sin(Math.PI * u) }),
+  };
+
+  function ghirlanda(el, n) {
+    const ctx = el.getContext('2d');
+    const forma = FORME[el.dataset.forma];
+    let W = 0, H = 0, palloni = [], p = reduce.matches ? 1 : 0, onda = 0, colori = palette, prima = palette;
+
+    function costruisci() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = el.clientWidth; H = el.clientHeight;
+      if (!W || !H) return;
+      el.width = W * dpr; el.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const r = caso(41 + n * 97);
+      const R = Math.min(H * .27, 46);
+      const passi = Math.ceil(W / (R * .55));
+      palloni = [];
+      for (let i = 0; i <= passi; i++) {
+        const u = i / passi;
+        const q = forma(u);
+        const metti = (scala, largo) => palloni.push({
+          x: q.x * W + (r() - .5) * R * largo,
+          y: q.y * H + (r() - .5) * R * largo * q.s,
+          r: R * Math.max(.3, q.s) * scala,
+          t: u * .9 + r() * .1,
+          k: (r() * 1000) | 0,
+          z: r() + (scala < .5 ? 1 : 0),
+        });
+        metti(.72 + r() * .3, .7);
+        metti(.42 + r() * .2, 2);
+        if (r() > .5) metti(.22 + r() * .12, 2.6);
+      }
+      palloni.sort((a, b) => a.z - b.z);
+      disegna();
     }
-  }
 
-  /* ───────── Parallasse ───────── */
-  const applied = new WeakMap();
-  function drift() {
-    const vh = innerHeight;
-    moving.forEach(el => {
-      const r = el.getBoundingClientRect();
-      const prev = applied.get(el) || 0;
-      const base = r.top + r.height / 2 - prev;          // centro senza lo spostamento già applicato
-      if (base < -vh * 1.5 || base > vh * 2.5) return;
-      const off = (base - vh / 2) * Number(el.dataset.speed);
-      applied.set(el, off);
-      el.style.setProperty('--py', off.toFixed(1) + 'px');
-      if (el.classList.contains('nube')) el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
-    });
-  }
-
-  let queued = false;
-  function frame() {
-    queued = false;
-    altimeter(scrollY);
-    if (reduce.matches) return;
-    if (grappolo) grappolo.style.setProperty('--lift', Math.min(scrollY, innerHeight * 1.6).toFixed(0));
-    drift();
-  }
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', () => { measure(); ask(); });
-  addEventListener('load', () => { measure(); ask(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); ask(); });
-  measure(); ask();
-
-  /* ───────── Comparsa e messa a fuoco ───────── */
-  const seen = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.hang, .occ__lista li, .negozio').forEach(el => seen.observe(el));
-
-  const focus = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('focus', e.isIntersecting)),
-    { rootMargin: '-25% 0px -25% 0px' });
-  $$('.hang').forEach(el => focus.observe(el));
-
-  /* ───────── Palloncini da scoppiare ───────── */
-  const mix = ['#E2422B', '#FFC83D', '#F5C2BA', '#A9C7AB', '#FBFDFF', '#F27A62'];
-  function confetti(x, y, color) {
-    if (reduce.matches) return;
-    for (let i = 0; i < 16; i++) {
-      const s = document.createElement('span');
-      s.className = 'cf';
-      s.style.cssText = `left:${x}px;top:${y}px;background:${i % 3 ? color : mix[(Math.random() * mix.length) | 0]}`;
-      document.body.append(s);
-      const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 80;
-      s.animate([
-        { transform: 'translate(-50%,-50%) rotate(0) scale(1)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 40}px)) rotate(${(Math.random() * 540) | 0}deg) scale(.5)`, opacity: 0 },
-      ], { duration: 650 + Math.random() * 450, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => s.remove();
+    function disegna(ora = performance.now()) {
+      ctx.clearRect(0, 0, W, H);
+      let ancora = false;
+      for (const b of palloni) {
+        let s = p >= 1 ? 1 : rimbalzo(clamp((p * 1.3 - b.t) / .3));
+        let c = colori;
+        if (onda) {
+          const v = (ora - onda - b.t * 500) / 380;
+          if (v < 1) ancora = true;
+          if (v <= 0) c = prima;
+          else if (v < 1) s *= 1 + .22 * Math.sin(Math.PI * v);
+        }
+        if (s <= .02) continue;
+        const d = b.r * 2.5 * s; // lo stampo ha un margine per l'ombra
+        ctx.drawImage(stampo(c[b.k % c.length]), b.x - d / 2, b.y - d / 2, d, d);
+      }
+      if (!ancora) onda = 0;
+      return ancora;
     }
-  }
-  document.addEventListener('click', e => {
-    const t = e.target.closest('[data-pop]');
-    if (!t || t.classList.contains('scoppiato')) return;
-    const r = t.getBoundingClientRect();
-    const cs = getComputedStyle(t);
-    confetti(r.left + r.width / 2, r.top + r.height * 0.4, cs.getPropertyValue('--c').trim() || cs.color);
-    t.classList.add('scoppiato');
-    const host = t.closest('.hang__sw');
-    if (host && !reduce.matches) {
-      host.classList.remove('cade'); void host.offsetWidth; host.classList.add('cade');
-    }
-    setTimeout(() => t.classList.remove('scoppiato'), Number(t.dataset.pop) || 2600);
-  });
 
-  /* ───────── Chiamata fissa: sparisce dove il numero è già grande ───────── */
-  const chiama = $('.chiama');
-  const viste = new Set();
-  const nascondi = new IntersectionObserver(es => {
-    es.forEach(e => (e.isIntersecting ? viste.add(e.target) : viste.delete(e.target)));
-    chiama.classList.toggle('via', viste.size > 0);
-  });
-  $$('.preventivo, .piede').forEach(el => nascondi.observe(el));
+    const giro = ora => { if (disegna(ora)) requestAnimationFrame(giro); };
+
+    new ResizeObserver(() => { if (el.clientWidth !== W || el.clientHeight !== H) costruisci(); }).observe(el);
+
+    return {
+      scorri() {
+        if (reduce.matches || !W) return;
+        const top = el.getBoundingClientRect().top;
+        const nuovo = clamp((innerHeight * .98 - top) / (innerHeight * .5));
+        if (Math.abs(nuovo - p) > .004 || (nuovo === 1 && p !== 1)) { p = nuovo; disegna(); }
+      },
+      colora(nuovi) {
+        if (nuovi.join() === colori.join()) return;
+        prima = colori; colori = nuovi;
+        if (reduce.matches) return disegna();
+        onda = performance.now();
+        requestAnimationFrame(giro);
+      },
+      costruisci,
+    };
+  }
+
+  const ghirlande = $$('canvas[data-forma]').map(ghirlanda);
+  let attesa = false;
+  const scorri = () => {
+    if (attesa) return;
+    attesa = true;
+    requestAnimationFrame(() => { attesa = false; ghirlande.forEach(g => g.scorri()); });
+  };
+  addEventListener('scroll', scorri, { passive: true });
+  addEventListener('resize', scorri);
+  ghirlande.forEach(g => g.costruisci());
+  scorri();
+
+  /* ───────── Apertura: su telefono una foto alla volta, quella dopo si gonfia dal basso ───────── */
+  const foto = $$('.scena__foto');
+  const inFila = matchMedia('(min-width: 56rem), (orientation: landscape) and (max-height: 30rem)');
+  let cambi = 0, su = 0;
+  const giraFoto = setInterval(() => {
+    if (inFila.matches || reduce.matches || document.hidden || $('#lightbox').open || $('#scena :focus-visible')) return;
+    foto.forEach(f => f.classList.remove('sotto', 'gonfia'));
+    foto[su].classList.replace('su', 'sotto');
+    su = (su + 1) % foto.length;
+    foto[su].classList.add('su', 'gonfia');
+    if (++cambi >= foto.length * 2) clearInterval(giraFoto);   // due giri, poi resta ferma
+  }, 3200);
 
   /* ───────── Menu ───────── */
   const menu = $('#menu');
+  const links = $$('.menu__nav a');
   $('.menu-btn').addEventListener('click', () => menu.showModal());
   $('.menu__chiudi').addEventListener('click', () => menu.close());
   menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('a')) menu.close(); });
+  const quale = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => (a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(a => { const s = document.getElementById(a.hash.slice(1)); if (s) quale.observe(s); });
 
-  /* ───────── Lightbox: la foto è dentro un palloncino, chiudendo scoppia ───────── */
+  /* ───────── Lightbox: foto intera ───────── */
   const box = $('#lightbox');
   const img = $('#lightbox-img');
   const cap = $('#lightbox-cap');
-  const pal = $('#lightbox-pallone');
-  const works = $$('.work[data-slot]');
-  const colori = ['#FFC83D', '#F5C2BA', '#A9C7AB', '#F27A62', '#9DCDF2', '#FBFDFF', '#E2422B'];
+  const lista = $$('.work[data-slot]');
   let idx = 0, opener = null;
   const full = src => src.replace('-560.webp', '.webp');
   function show(i) {
-    idx = (i + works.length) % works.length;
-    const small = works[idx].querySelector('img');
+    idx = (i + lista.length) % lista.length;
+    const small = lista[idx].querySelector('img');
     img.src = full(small.getAttribute('src'));
     img.alt = small.alt;
-    img.style.objectPosition = small.style.objectPosition || '';
     cap.textContent = small.alt;
-    box.style.setProperty('--c', colori[idx % colori.length]);
   }
-  function chiudi() {
-    if (!box.open) return;
-    if (reduce.matches) { box.close(); return; }
-    const r = pal.getBoundingClientRect();
-    confetti(r.left + r.width / 2, r.top + r.height * 0.4, colori[idx % colori.length]);
-    pal.classList.add('pop');
-    setTimeout(() => box.close(), 170);
-  }
-  works.forEach((w, i) => w.addEventListener('click', () => { opener = w; show(i); pal.classList.remove('pop'); box.showModal(); }));
-  $('.lightbox__close').addEventListener('click', chiudi);
+  lista.forEach((w, i) => w.addEventListener('click', () => { opener = w; show(i); box.showModal(); }));
+  $('.lightbox__close').addEventListener('click', () => box.close());
   $('.lightbox__prev').addEventListener('click', () => show(idx - 1));
   $('.lightbox__next').addEventListener('click', () => show(idx + 1));
-  box.addEventListener('click', e => { if (e.target === box) chiudi(); });
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
   box.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
   });
   box.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
+
+  /* ───────── Preventivo guidato ─────────
+     Il modulo non invia nulla da solo: prepara il messaggio, da copiare su Instagram o mandare su WhatsApp.
+     WhatsApp: quando i titolari danno un numero, scriverlo qui (solo cifre, con prefisso: es. '39XXXXXXXXXX'). */
+  const WHATSAPP = '';
+
+  const form = $('#guida');
+  const msg = $('#messaggio');
+  const stato = $('#stato');
+  const wa = $('#invia-wa');
+  const frase = { Compleanno: 'un compleanno', Diciottesimo: 'un diciottesimo', Battesimo: 'un battesimo', Comunione: 'una comunione', Laurea: 'una laurea', Matrimonio: 'un matrimonio', Evento: 'un evento', Altro: 'una festa' };
+  const elenco = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]);
+  let testo = '';
+
+  function aggiorna() {
+    const occ = form.elements.occ.value;
+    const data = form.elements.data.value;
+    const luogo = form.elements.luogo.value.trim();
+    const scelti = $$('.colori input:checked', form);
+    const nomi = scelti.map(i => i.value);
+
+    let t = 'Ciao, vorrei un preventivo per ' + (frase[occ] || 'una festa');
+    if (data) {
+      const [y, m, d] = data.split('-').map(Number);
+      t += ' il ' + new Date(y, m - 1, d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    if (luogo) t += ' a ' + luogo;
+    t += '.';
+    if (nomi.length) t += ' Colori: ' + elenco(nomi) + '.';
+    testo = t;
+    msg.textContent = t;
+    stato.textContent = '';
+    if (WHATSAPP) wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+
+    const hex = scelti.map(i => i.closest('.sw').style.getPropertyValue('--c').trim());
+    palette = hex.length ? hex : BASE;
+    ghirlande.forEach(g => g.colora(palette));
+  }
+
+  async function copia(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch {
+      const a = document.createElement('textarea');
+      a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      a.remove();
+      return ok;
+    }
+  }
+
+  if (WHATSAPP) wa.hidden = false;
+  form.addEventListener('input', aggiorna);
+  form.addEventListener('change', aggiorna);
+  form.addEventListener('submit', e => e.preventDefault());
+  $('#invia-ig').addEventListener('click', async () => {
+    const ok = await copia(testo);
+    stato.textContent = ok ? 'Messaggio copiato: incollalo nella chat di Instagram.' : 'Non riesco a copiare: seleziona il messaggio e copialo a mano.';
+  });
+  aggiorna();
 })();
