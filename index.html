@@ -6,9 +6,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Balloon Fantasy Oristano — bozza non ufficiale</title>
   <meta name="description" content="Bozza non ufficiale: allestimenti con palloncini e feste a Oristano.">
-  <meta name="theme-color" content="#FBFDFF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://mockly-website.github.io/proposta-balloon-fantasy/">
+  <meta property="og:title" content="Balloon Fantasy Oristano — bozza non ufficiale">
+  <meta property="og:description" content="Bozza non ufficiale preparata da Mockly: allestimenti con palloncini e feste a Oristano.">
+  <meta property="og:image" content="https://mockly-website.github.io/proposta-balloon-fantasy/foto/anteprima.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Colonna di palloncini oro e crema con un 18 dorato in un giardino">
+  <meta name="theme-color" content="#263B91">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230E2557'/%3E%3Cellipse cx='16' cy='13' rx='8' ry='9.5' fill='%23FFC83D'/%3E%3Cpath d='M16 22.5l-2.2 3h4.4z' fill='%23FFC83D'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -28,6 +37,8 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
     <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-prec" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></symbol>
     <symbol id="i-succ" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
   </svg>
 
@@ -42,116 +53,118 @@
 
   <main id="contenuto">
 
-    <!-- APERTURA: la ghirlanda si gonfia, poi nome, frase, foto. Stessa colonna su telefono e PC. -->
+    <!-- APERTURA: le feste a tutto schermo, da scorrere di lato (tre in fila su PC). -->
     <section class="apertura" id="inizio" aria-labelledby="t-nome">
-      <div class="wrap colonna">
-        <h1 class="nome" id="t-nome"><span>Balloon Fantasy</span> <span class="nome__2">Oristano</span></h1>
-        <p class="apertura__lead">Trasformiamo le tue feste in ricordi.</p>
-        <div class="scena" id="scena">
-          <button class="work scena__foto su" type="button" data-slot><img src="foto/diciotto-oro-giardino-560.webp" srcset="foto/diciotto-oro-giardino-560.webp 560w, foto/diciotto-oro-giardino.webp 1000w" sizes="(min-width: 56rem) 26rem, 100vw" width="1000" height="1333" fetchpriority="high" alt="Colonna di palloncini oro e crema con un 18 dorato accanto al tavolo del dolce, sotto un gazebo in giardino"></button>
-          <button class="work scena__foto" type="button" data-slot><img src="foto/arco-terracotta-560.webp" srcset="foto/arco-terracotta-560.webp 560w, foto/arco-terracotta.webp 1000w" sizes="(min-width: 56rem) 26rem, 100vw" width="1000" height="1333" decoding="async" alt="Arco di palloncini color terracotta, oro e crema con fiori sopra il tavolo del dolce"></button>
-          <button class="work scena__foto" type="button" data-slot><img src="foto/ghirlanda-azzurra-560.webp" srcset="foto/ghirlanda-azzurra-560.webp 560w, foto/ghirlanda-azzurra.webp 1000w" sizes="(min-width: 56rem) 26rem, 100vw" width="1000" height="1227" decoding="async" alt="Ghirlanda di palloncini azzurri, bianchi e argento sopra un tavolo dei dolci con supporti dorati, in un giardino"></button>
+      <h1 class="nome" id="t-nome">Balloon <br>Fantasy <span class="nome__2">Oristano</span></h1>
+      <ul class="pista" id="pista" aria-label="Alcune feste">
+          <li><button type="button" class="pista__foto" data-apri="diciotto-oro-giardino"><img src="foto/diciotto-oro-giardino-560.webp" srcset="foto/diciotto-oro-giardino-560.webp 560w, foto/diciotto-oro-giardino.webp 1000w" sizes="(min-width: 56rem) 34vw, 160vw" width="1000" height="1333" fetchpriority="high" style="object-position:50% 45%" alt="Colonna di palloncini oro e crema con un 18 dorato accanto al tavolo del dolce, sotto un gazebo in giardino"><span class="festa">Diciottesimo</span></button></li>
+          <li><button type="button" class="pista__foto" data-apri="compleanno-fattoria"><img src="foto/compleanno-fattoria-560.webp" srcset="foto/compleanno-fattoria-560.webp 560w, foto/compleanno-fattoria.webp 1000w" sizes="(min-width: 56rem) 34vw, 160vw" width="1000" height="1333" decoding="async" style="object-position:35% 50%" alt="Compleanno a tema fattoria: palloncini rossi, blu e gialli con palloni da calcio, torta e sagome di animali"><span class="festa">Compleanno</span></button></li>
+          <li><button type="button" class="pista__foto" data-apri="comunione-verde"><img src="foto/comunione-verde-560.webp" srcset="foto/comunione-verde-560.webp 560w, foto/comunione-verde.webp 1000w" sizes="(min-width: 56rem) 34vw, 160vw" width="1000" height="1333" decoding="async" style="object-position:50% 40%" alt="Allestimento di prima comunione con palloncini verde salvia e bianchi e cilindri decorati con rametti di ulivo"><span class="festa">Comunione</span></button></li>
+          <li><button type="button" class="pista__foto" data-apri="compleanno-api"><img src="foto/compleanno-api-560.webp" srcset="foto/compleanno-api-560.webp 560w, foto/compleanno-api.webp 1000w" sizes="(min-width: 56rem) 34vw, 160vw" width="1000" height="1333" loading="lazy" style="object-position:50% 45%" alt="Allestimento a tema api per un battesimo e primo compleanno, con un grande numero 1 dorato e palloncini gialli, arancio e beige"><span class="festa">Battesimo</span></button></li>
+          <li><button type="button" class="pista__foto" data-apri="ghirlanda-azzurra"><img src="foto/ghirlanda-azzurra-560.webp" srcset="foto/ghirlanda-azzurra-560.webp 560w, foto/ghirlanda-azzurra.webp 1000w" sizes="(min-width: 56rem) 34vw, 160vw" width="1000" height="1227" loading="lazy" style="object-position:65% 50%" alt="Ghirlanda di palloncini azzurri, bianchi e argento sopra un tavolo dei dolci con supporti dorati, in un giardino"><span class="festa">In giardino</span></button></li>
+          <li><button type="button" class="pista__foto" data-apri="arco-terracotta"><img src="foto/arco-terracotta-560.webp" srcset="foto/arco-terracotta-560.webp 560w, foto/arco-terracotta.webp 1000w" sizes="(min-width: 56rem) 34vw, 160vw" width="1000" height="1333" loading="lazy" style="object-position:40% 40%" alt="Arco di palloncini color terracotta, oro e crema con fiori sopra il tavolo del dolce"><span class="festa">Arco e dolci</span></button></li>
+      </ul>
+      <button class="freccia freccia--prec" type="button" aria-label="Foto precedenti"><svg class="icon" aria-hidden="true"><use href="#i-prec"/></svg></button>
+      <button class="freccia freccia--succ" type="button" aria-label="Foto successive"><svg class="icon" aria-hidden="true"><use href="#i-succ"/></svg></button>
+      <div class="sotto">
+        <div class="comandi">
+          <div class="passi"><button type="button" class="passo" aria-label="Vai alla foto 1: Diciottesimo"></button><button type="button" class="passo" aria-label="Vai alla foto 2: Compleanno"></button><button type="button" class="passo" aria-label="Vai alla foto 3: Comunione"></button><button type="button" class="passo" aria-label="Vai alla foto 4: Battesimo"></button><button type="button" class="passo" aria-label="Vai alla foto 5: In giardino"></button><button type="button" class="passo" aria-label="Vai alla foto 6: Arco e dolci"></button></div>
+          <button type="button" class="ferma" aria-label="Ferma lo scorrimento"><svg class="icon" aria-hidden="true"><use href="#i-pausa"/></svg></button>
         </div>
-        <p class="azioni"><a class="btn btn--ink" href="#preventivo">Chiedi un preventivo</a></p>
+        <a class="btn btn--pieno" href="#preventivo">Chiedi un preventivo</a>
       </div>
+    </section>
+
+    <!-- COSA FACCIAMO -->
+    <section class="facciamo colonna wrap" id="facciamo" aria-labelledby="t-facciamo">
+      <svg class="grappolo" viewBox="0 0 220 200" aria-hidden="true" focusable="false"><g class="grappolo__fili"><path d="M48 112Q73 162 110 196"/><path d="M90 76Q94 144 110 196"/><path d="M142 82Q120 147 110 196"/><path d="M178 120Q138 166 110 196"/><path d="M114 118Q106 165 110 196"/></g><use href="#globo" x="20" y="40" width="56" height="73" style="color:#D4A537"/><use href="#globo" x="62" y="4" width="56" height="73" style="color:#E2422B"/><use href="#globo" x="114" y="10" width="56" height="73" style="color:#9DCDF2"/><use href="#globo" x="150" y="48" width="56" height="73" style="color:#FFFFFF"/><use href="#globo" x="86" y="46" width="56" height="73" style="color:#FFC83D"/></svg>
+      <h2 id="t-facciamo">Trasformiamo le tue feste in ricordi.</h2>
+      <p>Allestimenti personalizzati con palloncini per feste ed eventi, a Oristano e provincia. Non vedi la tua occasione? Chiedi.</p>
     </section>
 
     <!-- I LAVORI -->
     <section class="lavori" id="lavori" aria-labelledby="t-lavori">
-      <div class="wrap">
-        <div class="testa">
-          <h2 id="t-lavori">I lavori</h2>
-          <p>Tocca una foto per ingrandirla.</p>
-        </div>
-
-        <ul class="griglia" id="griglia">
-          <li><button class="work" type="button" data-slot><img src="foto/colonna-cioccolato-oro-560.webp" srcset="foto/colonna-cioccolato-oro-560.webp 560w, foto/colonna-cioccolato-oro.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini cioccolato, bianchi, oro e leopardati davanti a una parete di paillettes con la scritta Happy Birthday"></button></li>
-          <li><button class="work" type="button" data-slot><img src="foto/comunione-verde-560.webp" srcset="foto/comunione-verde-560.webp 560w, foto/comunione-verde.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Allestimento di prima comunione con palloncini verde salvia e bianchi e cilindri decorati con rametti di ulivo"></button></li>
-          <li><button class="work" type="button" data-slot><img src="foto/compleanno-fattoria-560.webp" srcset="foto/compleanno-fattoria-560.webp 560w, foto/compleanno-fattoria.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Compleanno a tema fattoria: palloncini rossi, blu e gialli con palloni da calcio, torta e sagome di animali"></button></li>
-          <li><button class="work" type="button" data-slot><img src="foto/colonne-oro-blu-560.webp" srcset="foto/colonne-oro-blu-560.webp 560w, foto/colonne-oro-blu.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Due colonne di palloncini blu, oro e bianchi in una sala con grandi vetrate"></button></li>
-          <li><button class="work" type="button" data-slot><img src="foto/compleanno-api-560.webp" srcset="foto/compleanno-api-560.webp 560w, foto/compleanno-api.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Allestimento a tema api per un battesimo e primo compleanno, con un grande numero 1 dorato e palloncini gialli, arancio e beige"></button></li>
-          <li><button class="work" type="button" data-slot><img src="foto/colonna-diciotto-blu-560.webp" srcset="foto/colonna-diciotto-blu-560.webp 560w, foto/colonna-diciotto-blu.webp 1000w" sizes="(min-width: 56rem) 16rem, 48vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini blu notte, bianchi e oro con un 18 dorato in cima"></button></li>
-        </ul>
-
-        <p class="lavori__altro">Lauree, matrimoni, eventi? Raccontaci la tua festa. <a href="#preventivo">Chiedi un preventivo</a></p>
+      <div class="wrap testa">
+        <h2 id="t-lavori">I lavori</h2>
+        <p>Tocca una foto per ingrandirla.</p>
       </div>
+      <ul class="volo" id="griglia">
+        <li style="--c:#D4A537"><button class="work" type="button" data-slot="diciotto-oro-giardino"><img src="foto/diciotto-oro-giardino-560.webp" srcset="foto/diciotto-oro-giardino-560.webp 560w, foto/diciotto-oro-giardino.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini oro e crema con un 18 dorato accanto al tavolo del dolce, sotto un gazebo in giardino"></button></li>
+        <li style="--c:#E2422B"><button class="work" type="button" data-slot="compleanno-fattoria"><img src="foto/compleanno-fattoria-560.webp" srcset="foto/compleanno-fattoria-560.webp 560w, foto/compleanno-fattoria.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Compleanno a tema fattoria: palloncini rossi, blu e gialli con palloni da calcio, torta e sagome di animali"></button></li>
+        <li style="--c:#9DCDF2"><button class="work" type="button" data-slot="colonna-diciotto-blu"><img src="foto/colonna-diciotto-blu-560.webp" srcset="foto/colonna-diciotto-blu-560.webp 560w, foto/colonna-diciotto-blu.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini blu notte, bianchi e oro con un 18 dorato in cima"></button></li>
+        <li style="--c:#C4684A"><button class="work" type="button" data-slot="arco-terracotta"><img src="foto/arco-terracotta-560.webp" srcset="foto/arco-terracotta-560.webp 560w, foto/arco-terracotta.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Arco di palloncini color terracotta, oro e crema con fiori sopra il tavolo del dolce"></button></li>
+        <li style="--c:#1F86C8"><button class="work" type="button" data-slot="colonne-oro-blu"><img src="foto/colonne-oro-blu-560.webp" srcset="foto/colonne-oro-blu-560.webp 560w, foto/colonne-oro-blu.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Due colonne di palloncini blu, oro e bianchi in una sala con grandi vetrate"></button></li>
+        <li style="--c:#A9C7AB"><button class="work" type="button" data-slot="comunione-verde"><img src="foto/comunione-verde-560.webp" srcset="foto/comunione-verde-560.webp 560w, foto/comunione-verde.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Allestimento di prima comunione con palloncini verde salvia e bianchi e cilindri decorati con rametti di ulivo"></button></li>
+        <li style="--c:#F5C2BA"><button class="work" type="button" data-slot="colonna-cioccolato-oro"><img src="foto/colonna-cioccolato-oro-560.webp" srcset="foto/colonna-cioccolato-oro-560.webp 560w, foto/colonna-cioccolato-oro.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Colonna di palloncini cioccolato, bianchi, oro e leopardati davanti a una parete di paillettes con la scritta Happy Birthday"></button></li>
+        <li style="--c:#FFC83D"><button class="work" type="button" data-slot="compleanno-api"><img src="foto/compleanno-api-560.webp" srcset="foto/compleanno-api-560.webp 560w, foto/compleanno-api.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1333" loading="lazy" alt="Allestimento a tema api per un battesimo e primo compleanno, con un grande numero 1 dorato e palloncini gialli, arancio e beige"></button></li>
+        <li style="--c:#FFFFFF"><button class="work" type="button" data-slot="ghirlanda-azzurra"><img src="foto/ghirlanda-azzurra-560.webp" srcset="foto/ghirlanda-azzurra-560.webp 560w, foto/ghirlanda-azzurra.webp 1000w" sizes="(min-width: 56rem) 33vw, 50vw" width="1000" height="1227" loading="lazy" alt="Ghirlanda di palloncini azzurri, bianchi e argento sopra un tavolo dei dolci con supporti dorati, in un giardino"></button></li>
+      </ul>
+      <p class="wrap lavori__altro">Lauree, matrimoni, eventi? Raccontaci la tua festa. <a href="#preventivo">Chiedi un preventivo</a></p>
     </section>
 
-    <canvas class="ghirlanda" data-forma="festone" aria-hidden="true"></canvas>
-
-    <!-- COSA FACCIAMO -->
-    <section class="facciamo" id="facciamo" aria-labelledby="t-facciamo">
-      <div class="wrap colonna">
-        <h2 id="t-facciamo">Cosa facciamo</h2>
-        <p class="facciamo__lead">Compleanni, diciottesimi, battesimi, comunioni, lauree, matrimoni ed eventi.</p>
-        <p>Allestimenti personalizzati con palloncini per feste ed eventi, a Oristano e provincia. Non vedi la tua occasione? Chiedi.</p>
-        <h3>In negozio</h3>
-        <p>Bomboniere, partecipazioni, confetti e regali per ogni occasione.</p>
-      </div>
+    <!-- IN NEGOZIO -->
+    <section class="negozio colonna wrap" id="negozio" aria-labelledby="t-negozio">
+      <h2 id="t-negozio">In negozio</h2>
+      <ul class="negozio__cose">
+        <li>Bomboniere</li>
+        <li>Partecipazioni</li>
+        <li>Confetti</li>
+        <li>Regali</li>
+      </ul>
+      <p>Per ogni occasione.</p>
+      <p class="azioni"><a class="btn btn--linea" href="#dove"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Dove siamo</a></p>
     </section>
 
-    <!-- PREVENTIVO GUIDATO: occasione, data, luogo, colori (i palloncini prendono i colori scelti) -->
+    <!-- PREVENTIVO GUIDATO: occasione (obbligatoria), data, luogo; riepilogo e messaggio -->
     <section class="preventivo" id="preventivo" aria-labelledby="t-preventivo">
       <div class="wrap preventivo__colonna">
-        <div class="preventivo__testa colonna">
+        <div class="colonna">
           <h2 id="t-preventivo">Chiedi un preventivo</h2>
-          <p>Raccontaci la tua festa: occasione, data, luogo e colori. Ti prepariamo il messaggio da mandarci, oppure chiamaci.</p>
+          <p>Raccontaci la tua festa: occasione, data e luogo. Ti prepariamo il messaggio da mandarci, oppure chiamaci.</p>
           <a class="numero" href="tel:+39078372008" aria-label="Chiama 0783 72008"><span aria-hidden="true">0783 72008</span></a>
         </div>
 
         <form class="guida" id="guida" novalidate>
           <fieldset class="guida__occ">
-            <legend>Che festa è?</legend>
+            <legend>Che festa è? <span class="nota">obbligatorio</span></legend>
             <div class="scelte">
-              <label><input type="radio" name="occ" value="Compleanno"><span>Compleanno</span></label>
+              <label><input type="radio" name="occ" value="Compleanno" required aria-describedby="occ-errore"><span>Compleanno</span></label>
               <label><input type="radio" name="occ" value="Diciottesimo"><span>Diciottesimo</span></label>
               <label><input type="radio" name="occ" value="Battesimo"><span>Battesimo</span></label>
               <label><input type="radio" name="occ" value="Comunione"><span>Comunione</span></label>
               <label><input type="radio" name="occ" value="Laurea"><span>Laurea</span></label>
               <label><input type="radio" name="occ" value="Matrimonio"><span>Matrimonio</span></label>
-              <label><input type="radio" name="occ" value="Evento"><span>Evento</span></label>
               <label><input type="radio" name="occ" value="Altro"><span>Altro</span></label>
             </div>
+            <p class="errore" id="occ-errore" role="alert" hidden>Scegli che festa è, poi manda il messaggio.</p>
           </fieldset>
 
           <div class="guida__riga">
             <div class="campo">
-              <label for="data">Quando</label>
+              <label for="data">Quando <span class="nota">facoltativo</span></label>
               <input type="date" id="data" name="data">
             </div>
             <div class="campo">
-              <label for="luogo">Dove</label>
-              <input type="text" id="luogo" name="luogo" placeholder="Comune o location" autocomplete="off">
+              <label for="luogo">Dove <span class="nota">facoltativo</span></label>
+              <input type="text" id="luogo" name="luogo" placeholder="es. Cabras" autocomplete="off">
             </div>
           </div>
 
-          <fieldset class="guida__colori">
-            <legend>Che colori? Tocca i palloncini e le ghirlande li prendono</legend>
-            <canvas class="ghirlanda ghirlanda--anteprima" data-forma="anteprima" aria-hidden="true"></canvas>
-            <div class="colori">
-              <label class="sw" style="--c:#D4A537"><input type="checkbox" value="oro"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Oro</span></label>
-              <label class="sw" style="--c:#C7CDD6"><input type="checkbox" value="argento"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Argento</span></label>
-              <label class="sw" style="--c:#FFFFFF"><input type="checkbox" value="bianco"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Bianco</span></label>
-              <label class="sw" style="--c:#F5C2BA"><input type="checkbox" value="rosa"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Rosa</span></label>
-              <label class="sw" style="--c:#E2422B"><input type="checkbox" value="rosso"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Rosso</span></label>
-              <label class="sw" style="--c:#C4684A"><input type="checkbox" value="terracotta"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Terracotta</span></label>
-              <label class="sw" style="--c:#4A2C23"><input type="checkbox" value="cioccolato"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Cioccolato</span></label>
-              <label class="sw" style="--c:#FFC83D"><input type="checkbox" value="giallo"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Giallo</span></label>
-              <label class="sw" style="--c:#A9C7AB"><input type="checkbox" value="verde salvia"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Verde salvia</span></label>
-              <label class="sw" style="--c:#9DCDF2"><input type="checkbox" value="azzurro"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Azzurro</span></label>
-              <label class="sw" style="--c:#1F86C8"><input type="checkbox" value="blu"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Blu</span></label>
-              <label class="sw" style="--c:#17306F"><input type="checkbox" value="blu notte"><svg viewBox="0 0 60 78" aria-hidden="true"><use href="#globo"/></svg><span>Blu notte</span></label>
-            </div>
-          </fieldset>
-
-
           <div class="guida__invio">
-            <p class="guida__titolo" id="msg-t">Il tuo messaggio</p>
-            <p class="messaggio" id="messaggio" aria-labelledby="msg-t"></p>
+            <p class="guida__titolo">Il tuo riepilogo</p>
+            <div class="invito" id="invito">
+              <img class="invito__foto" id="inv-foto" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1000" height="1333" hidden>
+              <p class="invito__esempio" id="inv-esempio" hidden>Un nostro allestimento</p>
+              <p class="invito__festa" id="inv-festa">La tua festa</p>
+              <p id="inv-nota">Scegli qui sopra che festa è.</p>
+              <p id="inv-quando" hidden></p>
+              <p id="inv-dove" hidden></p>
+            </div>
+            <p class="messaggio">Il messaggio che prepariamo: <q id="messaggio"></q></p>
             <div class="guida__azioni">
-              <a class="btn btn--ink" id="invia-ig" href="https://ig.me/m/balloonfantasyoristano" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Copia e scrivici su Instagram</a>
+              <a class="btn btn--pieno" id="invia-ig" href="https://ig.me/m/balloonfantasyoristano" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Copia e scrivici su Instagram</a>
               <!-- WhatsApp: si attiva da solo quando in script.js c'è un numero (const WHATSAPP). -->
-              <a class="btn btn--ink" id="invia-wa" href="#" target="_blank" rel="noopener" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Scrivici su WhatsApp</a>
+              <a class="btn btn--pieno" id="invia-wa" href="#" target="_blank" rel="noopener" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Scrivici su WhatsApp</a>
               <a class="btn btn--linea" href="tel:+39078372008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama</a>
             </div>
             <p class="guida__stato" id="stato" role="status"></p>
@@ -159,8 +172,6 @@
         </form>
       </div>
     </section>
-
-    <canvas class="ghirlanda" data-forma="festone-b" aria-hidden="true"></canvas>
 
     <!-- DOVE SIAMO -->
     <section class="dove" id="dove" aria-labelledby="t-dove">
@@ -170,7 +181,7 @@
         <div class="dove__testo colonna">
           <p>Passa a trovarci in negozio. Per sapere quando siamo aperti, chiamaci.</p>
           <p class="azioni">
-            <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=Balloon+Fantasy+Oristano+Via+Tharros+56" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Apri su Google Maps</a>
+            <a class="btn btn--pieno" href="https://www.google.com/maps/search/?api=1&amp;query=Balloon+Fantasy+Oristano+Via+Tharros+56" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Apri su Google Maps</a>
             <a class="btn btn--linea" href="tel:+39078372008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>0783 72008</a>
           </p>
         </div>
@@ -189,7 +200,7 @@
         </p>
         <p class="piede__nota">Bozza non ufficiale preparata da Mockly. Le foto vengono dai profili social di Balloon Fantasy Oristano e sono usate solo per questa bozza.</p>
       </div>
-      <a class="btn btn--chiaro piede__su" href="#inizio"><svg class="icon" aria-hidden="true"><use href="#i-su"/></svg>Torna su</a>
+      <a class="btn btn--linea piede__su" href="#inizio"><svg class="icon" aria-hidden="true"><use href="#i-su"/></svg>Torna su</a>
     </div>
   </footer>
 
@@ -198,15 +209,16 @@
       <button class="menu__chiudi" type="button" aria-label="Chiudi il menu"><svg class="icon" aria-hidden="true"><use href="#i-chiudi"/></svg></button>
       <nav aria-label="Sezioni della pagina">
         <ol class="menu__nav">
-          <li><a href="#lavori">I lavori</a></li>
           <li><a href="#facciamo">Cosa facciamo</a></li>
+          <li><a href="#lavori">I lavori</a></li>
+          <li><a href="#negozio">In negozio</a></li>
           <li><a href="#preventivo">Preventivo</a></li>
           <li><a href="#dove">Dove siamo</a></li>
         </ol>
       </nav>
       <p class="menu__azioni">
-        <a class="btn btn--giallo" href="tel:+39078372008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama 0783 72008</a>
-        <a class="btn btn--chiaro" href="https://ig.me/m/balloonfantasyoristano" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+        <a class="btn btn--pieno" href="tel:+39078372008"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg>Chiama 0783 72008</a>
+        <a class="btn btn--linea" href="https://ig.me/m/balloonfantasyoristano" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
       </p>
     </div>
   </dialog>
